@@ -34,7 +34,7 @@
       "addressCountry": "IR"
     },
     "areaServed": { "@type": "City", "name": "تهران" },
-    "currenciesAccepted": "IRT",
+    "currenciesAccepted": "IRR",
     "priceRange": "۱۸۰٬۰۰۰ تا ۹۰۰٬۰۰۰ تومان"
   }
   </script>
@@ -1118,12 +1118,7 @@
       100% { transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.1) rotate(var(--brot)); opacity: 0; }
     }
 
-    /* Cart Glow Ripple & Price Flash */
-    @keyframes cartRipple {
-      0%   { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.55); }
-      100% { box-shadow: 0 0 0 18px rgba(5, 150, 105, 0); }
-    }
-    .cart-ripple { animation: cartRipple 0.6s ease-out !important; }
+    /* Price Flash */
     @keyframes priceFlash {
       0%   { transform: scale(1); }
       40%  { transform: scale(1.12); color: var(--rose-600); }
@@ -2722,96 +2717,6 @@
     }
     [data-theme="dark"] .encyc-dock-btn.active { color: #0e1210; }
 
-    /* Editorial Passport Card (.ep-card) */
-    .ep-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.3s var(--out), box-shadow 0.3s ease, border-color 0.25s ease;
-    }
-    .ep-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--mood-border-accent);
-    }
-    .ep-card.in-cart {
-      border-color: var(--green-600);
-      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.16);
-    }
-    .ep-media {
-      position: relative;
-      height: 168px;
-      overflow: hidden;
-      background: #3a2d31;
-      cursor: pointer;
-    }
-    .ep-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 1s var(--out);
-    }
-    .ep-card:hover .ep-media img { transform: scale(1.06); }
-    .ep-media-grad {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(20,12,14,0.08) 0%, rgba(20,12,14,0.2) 45%, rgba(20,12,14,0.85) 100%);
-      pointer-events: none;
-    }
-    .ep-media-top {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      right: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      z-index: 2;
-    }
-    .ep-media-bottom {
-      position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 11px;
-      z-index: 2;
-      color: #fff;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .ep-title {
-      font-size: 18px;
-      font-weight: 900;
-      color: #fff;
-      background: none;
-      border: none;
-      padding: 0;
-      text-align: right;
-      cursor: pointer;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-    }
-    .ep-body {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-    }
-    .ep-foot {
-      padding: 12px 14px 14px;
-      border-top: 1px solid var(--border-soft);
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
     /* Editorial Mizaj Feature Card */
     .mizaj-ed-card {
       background: var(--bg-card);
@@ -2871,244 +2776,6 @@
       margin-top: 2px;
     }
 
-    /* ==================== FULL-SCREEN SHARED-ELEMENT DETAIL OVERLAY ==================== */
-    .detail-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 95;
-      background: var(--bg-card);
-      overflow-y: auto;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.45s var(--ease-cin);
-    }
-    .detail-overlay.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .detail-peach-band {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 270px;
-      background: var(--mood-panel);
-      z-index: 0;
-    }
-    .detail-inner {
-      position: relative;
-      z-index: 1;
-      padding-top: 24px;
-      padding-bottom: 64px;
-    }
-    .detail-crumb {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 12.5px;
-      color: var(--text-main);
-    }
-    .detail-crumb button {
-      background: none;
-      border: none;
-      padding: 0;
-      color: inherit;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .detail-crumb button:hover { text-decoration: underline; }
-    .detail-crumb .muted { color: var(--text-muted); }
-
-    .detail-cols {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
-      align-items: start;
-    }
-    @media (min-width: 900px) {
-      .detail-cols { grid-template-columns: 1.12fr 1fr; gap: 44px; }
-    }
-    .detail-main-photo-wrap {
-      position: relative;
-      aspect-ratio: 512 / 445;
-      border-radius: 16px;
-      overflow: hidden;
-      background: var(--mood-pack);
-      box-shadow: var(--shadow-md);
-    }
-    .detail-main-photo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: opacity 0.25s ease;
-    }
-    .detail-main-photo-wrap.flight-hidden img { opacity: 0; }
-
-    .detail-stagger {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.55s var(--out), transform 0.55s var(--out);
-    }
-    .detail-overlay.revealed .detail-stagger {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .detail-title {
-      font-size: clamp(24px, 3vw, 34px);
-      font-weight: 900;
-      color: var(--text-strong);
-      line-height: 1.25;
-      margin-bottom: 10px;
-    }
-    .detail-host {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 18px;
-    }
-    .detail-host img {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      object-fit: contain;
-      background: #fff;
-      padding: 2px;
-      border: 1px solid var(--border-soft);
-    }
-    .detail-about-title {
-      font-size: 19px;
-      font-weight: 800;
-      margin-bottom: 6px;
-      color: var(--text-strong);
-    }
-    .detail-about-p {
-      font-size: 14px;
-      color: var(--text-muted);
-      line-height: 1.85;
-      margin-bottom: 18px;
-    }
-    .booking-card {
-      background: var(--bg-card);
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--border-soft);
-      margin-bottom: 20px;
-    }
-    .booking-price {
-      font-size: 24px;
-      font-weight: 900;
-      color: var(--text-strong);
-      margin-bottom: 14px;
-    }
-    .booking-price span {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text-light);
-    }
-    .booking-specs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      background: var(--bg-subtle);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      font-size: 13px;
-    }
-    .booking-specs small {
-      display: block;
-      font-size: 11px;
-      color: var(--text-light);
-      margin-bottom: 2px;
-    }
-    .booking-qty-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 4px 16px;
-      font-size: 14px;
-      font-weight: 700;
-    }
-    .stepper {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .step-circle {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1.5px solid var(--border-soft);
-      background: var(--bg-card);
-      color: var(--text-main);
-      font-size: 18px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-    .step-circle:hover { background: var(--bg-subtle); border-color: var(--orange); }
-    .book-now-btn {
-      width: 100%;
-      height: 48px;
-      border-radius: 999px;
-      border: none;
-      background: var(--orange);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(243, 148, 25, 0.3);
-      transition: background-color 0.25s ease, transform 0.2s var(--out);
-    }
-    .book-now-btn:hover:not(:disabled) { background: var(--orange-dark); transform: translateY(-2px); }
-    .book-now-btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .book-now-btn.booked { background: var(--green-600); box-shadow: 0 10px 24px rgba(16, 185, 129, 0.28); }
-
-    .detail-rating-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 14px 0;
-      border-top: 1px solid var(--border-soft);
-      border-bottom: 1px solid var(--border-soft);
-      margin-bottom: 18px;
-    }
-    .amenities-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 10px;
-    }
-    @media (min-width: 640px) {
-      .amenities-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    .amenity-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-      font-weight: 700;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--bg-subtle);
-    }
-    .flight-clone {
-      position: fixed;
-      z-index: 120;
-      pointer-events: none;
-      object-fit: cover;
-      box-shadow: 0 22px 54px rgba(60, 25, 20, 0.3);
-      will-change: top, left, width, height, border-radius;
-    }
     @media (max-width: 640px) {
       .encyc-hero { min-height: 230px; padding: 28px 16px 64px; border-radius: 20px; }
       .encyc-dock { border-radius: 16px; padding: 6px; }
@@ -5992,29 +5659,6 @@
       }
     }
 
-    /* Prominent "دانشنامه و شناسنامه کامل" CTA button at top of Aero Drift */
-    .ad-encyc-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(255, 255, 255, 0.78);
-      background: var(--ad-esp);
-      color: var(--ad-gold);
-      font-size: 13px;
-      font-weight: 900;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 8px 20px color-mix(in srgb, var(--ad-sh) 26%, transparent), 0 2px 0 color-mix(in srgb, var(--ad-tip) 65%, transparent);
-      transition: transform 0.22s cubic-bezier(.34,1.56,.64,1), filter 0.2s ease;
-    }
-    .ad-encyc-cta:hover {
-      transform: translateY(-2px) scale(1.04);
-      filter: brightness(1.08);
-    }
-    .ad-encyc-cta:active { transform: scale(0.96); }
-
     /* Aero Drift Overlay: FULL SCROLLABILITY & ZERO CLIPPING ON LANDSCAPE TABLET, WINDOWS & ANDROID */
     .ad-overlay {
       position: fixed !important;
@@ -6232,73 +5876,6 @@
         padding: 6px 12px;
         font-size: 12px;
       }
-    }
-
-    /* Clear, Unmistakable Encyclopedia CTA Banner inside Product Detail Overlay */
-    .ad-encyc-banner {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 13px 16px;
-      border-radius: 18px;
-      border: 1.5px solid rgba(255, 255, 255, 0.75);
-      background: var(--ad-esp);
-      color: #ffffff;
-      text-align: right;
-      cursor: pointer;
-      box-shadow: 0 12px 28px color-mix(in srgb, var(--ad-sh) 32%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.26);
-      transition: transform 0.22s cubic-bezier(.34,1.56,.64,1), filter 0.2s ease, box-shadow 0.22s ease;
-    }
-    .ad-encyc-banner:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.07);
-      box-shadow: 0 16px 34px color-mix(in srgb, var(--ad-sh) 38%, transparent);
-    }
-    .ad-encyc-banner:active { transform: scale(0.98); }
-    .ad-encyc-banner-ico {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.16);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      flex-shrink: 0;
-    }
-    .ad-encyc-banner-txt {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .ad-encyc-banner-txt strong {
-      font-size: 14px;
-      font-weight: 900;
-      color: var(--ad-gold);
-      line-height: 1.35;
-    }
-    .ad-encyc-banner-txt small {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.88);
-      line-height: 1.45;
-    }
-    .ad-encyc-banner-arrow {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.18);
-      color: var(--ad-gold);
-      font-size: 16px;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
     }
 
     /* Fix Shape #1: Move volume pill ("۱ لیتر") cleanly BELOW the ornate Kashan label so it never covers label text */
@@ -8099,6 +7676,156 @@
       box-shadow: 0 0 0 2px var(--mood-accent) !important;
     }
 
+  
+    /* ==================== v49: COMPACT HOME PAGE, ZERO DEAD GAPS & CART FILM ==================== */
+    #page-home.stack-lg > * + * {
+      margin-top: 16px;
+    }
+    #page-home .stack-md > * + * {
+      margin-top: 10px;
+    }
+
+    /* Compact 5 Value Points Strip */
+    .home-facts-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .home-facts-strip .fact-item {
+      flex: 1 1 170px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      border-radius: 13px;
+      gap: 7px;
+      transform: none !important;
+      opacity: 1 !important;
+    }
+
+    /* Compact Gift Box & Order Steps on Home */
+    #page-home .home-gift-card { padding: 14px; }
+    #page-home .home-gift-card .pack-photo-frame img { max-height: 220px; }
+    #page-home .home-order-card { padding: 14px; }
+    #page-home .home-order-card .card {
+      padding: 12px;
+      transform: none !important;
+      opacity: 1 !important;
+    }
+
+    /* Compact Cart Top Film */
+    #page-cart .gs-cinema {
+      height: clamp(190px, 30svh, 290px);
+      border-radius: 22px;
+    }
+
+    /* Mobile: Turn tall multi-row Home grids into sleek 1-row horizontal carousels (cuts height by ~60%) */
+    @media (max-width: 720px) {
+      .home-facts-strip {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+        gap: 7px;
+      }
+      .home-facts-strip::-webkit-scrollbar { display: none; }
+      .home-facts-strip .fact-item {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 7px 11px;
+        font-size: 12px;
+      }
+
+      #home-goals-grid {
+        display: flex !important;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        gap: 8px;
+        padding-bottom: 4px;
+      }
+      #home-goals-grid::-webkit-scrollbar { display: none; }
+      #home-goals-grid .goal-tile {
+        flex: 0 0 116px;
+        padding: 10px 8px;
+        scroll-snap-align: start;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+      #home-goals-grid .goal-tile-ico { font-size: 20px; }
+      #home-goals-grid .goal-tile-title { font-size: 12px; }
+      #home-goals-grid .goal-tile-sub { display: none; }
+
+      #home-cats-grid {
+        display: flex !important;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        gap: 8px;
+        padding-bottom: 4px;
+      }
+      #home-cats-grid::-webkit-scrollbar { display: none; }
+      #home-cats-grid > button {
+        flex: 0 0 124px;
+        padding: 11px 8px !important;
+        scroll-snap-align: start;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+
+      #home-bestsellers-grid {
+        display: flex !important;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        gap: 10px;
+        padding-bottom: 4px;
+      }
+      #home-bestsellers-grid::-webkit-scrollbar { display: none; }
+      #home-bestsellers-grid .p-card {
+        flex: 0 0 164px;
+        scroll-snap-align: start;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+
+      #home-packs-grid {
+        display: flex !important;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        gap: 10px;
+        padding-bottom: 4px;
+      }
+      #home-packs-grid::-webkit-scrollbar { display: none; }
+      #home-packs-grid > article {
+        flex: 0 0 min(260px, 80vw);
+        scroll-snap-align: start;
+        padding: 12px;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+
+      #page-home .home-combos-card { padding: 14px 12px; }
+      #page-home .home-order-card .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      #page-home .home-order-card .card {
+        padding: 10px;
+      }
+      #page-home .home-order-card .product-summary {
+        font-size: 11.5px;
+        line-height: 1.55;
+      }
+      #page-cart .gs-cinema {
+        height: 195px;
+        border-radius: 18px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -8241,7 +7968,7 @@
       </div>
 
       <!-- 5 Core Value Points Directly Below the Shoppable Lookbook -->
-      <div class="grid grid-3" style="gap:10px;">
+      <div class="home-facts-strip">
         <div class="fact-item scroll-zoom" data-tap="pop"><span>✨</span><span>کیفیت ناب؛ قیمت مناسب</span></div>
         <div class="fact-item scroll-zoom" data-tap="jello"><span>🌿</span><span>سلامت جسم؛ آرامش روان</span></div>
         <div class="fact-item scroll-zoom" data-tap="wiggle"><span>🌹</span><span>عرضه مستقیم از کاشان</span></div>
@@ -8280,7 +8007,7 @@
       </div>
 
       <!-- Popular Combinations (Seasonal, Time-of-Day like Evening, & Wellness: Liver/Kidney/Calming/Digestion) -->
-      <div class="card stack-md scroll-zoom">
+      <div class="card stack-sm home-combos-card">
         <div class="flex-between">
           <div>
             <span class="pill pill-green">پیشنهاد ترکیبی بر اساس فصل، زمان مصرف و نیاز بدن</span>
@@ -8293,7 +8020,7 @@
       </div>
 
       <!-- Health Gift Box Showcase (Owner's exact heading & clean copy) -->
-      <div class="card card-rose stack-md scroll-zoom">
+      <div class="card card-rose stack-sm home-gift-card">
         <div class="pack-showcase">
           <div class="pack-photo-frame tilt-card" onclick="Lightbox.open(Media.packSrc(), 'هدیه سلامت ریحان؛ عرقیات کاشان')">
             <img id="home-real-pack-img" class="scroll-zoom-img" alt="تصویر واقعی جعبه هدیه سلامت ریحان کاشان" />
@@ -8311,22 +8038,8 @@
         </div>
       </div>
 
-      <!-- KASHAN ROSEWATER DISTILLATION CONTINUOUS GLASSMORPHIC MINI-FILM -->
-      <div class="gs-cinema" id="golab-story-wrap" aria-label="انیمیشن فرآیند گلاب‌گیری کاشان">
-        <canvas id="gs-canvas" aria-hidden="true"></canvas>
-        <div class="gs-glass-sheen" aria-hidden="true"></div>
-
-        <div class="gs-hud-top">
-          <span class="gs-glass-chip is-word" id="gs-word">
-            <span class="gs-live-dot" aria-hidden="true"></span>
-            <span id="gs-word-text">گل محمدی</span>
-          </span>
-          <span class="gs-glass-chip" onclick="DetailView.open('golab-ala')" title="مشاهده گلاب اعلا کاشان">🌹 گلاب‌گیری کاشان</span>
-        </div>
-      </div>
-
       <!-- Order Registration Process at the Bottom under Title "ثبت سفارش" -->
-      <div class="card card-saffron stack-md scroll-zoom">
+      <div class="card card-saffron stack-sm home-order-card">
         <div class="flex-between">
           <h2 style="font-size:20px; font-weight:900;">ثبت سفارش</h2>
           <div class="flex-row">
@@ -8776,6 +8489,20 @@
 
     <!-- ==================== PAGE 5: سبد خرید ==================== -->
     <section id="page-cart" class="page-section stack-md">
+      <!-- KASHAN ROSEWATER DISTILLATION CONTINUOUS GLASSMORPHIC MINI-FILM -->
+      <div class="gs-cinema" id="golab-story-wrap" aria-label="انیمیشن فرآیند گلاب‌گیری کاشان">
+        <canvas id="gs-canvas" aria-hidden="true"></canvas>
+        <div class="gs-glass-sheen" aria-hidden="true"></div>
+
+        <div class="gs-hud-top">
+          <span class="gs-glass-chip is-word" id="gs-word">
+            <span class="gs-live-dot" aria-hidden="true"></span>
+            <span id="gs-word-text">گل محمدی</span>
+          </span>
+          <span class="gs-glass-chip" onclick="DetailView.open('golab-ala')" title="مشاهده گلاب اعلا کاشان">🌹 گلاب‌گیری کاشان</span>
+        </div>
+      </div>
+
       <div class="flex-between">
         <div>
           <h1 style="font-size:22px; font-weight:900;">سبد خرید، واریز و بارگذاری رسید</h1>
@@ -9259,7 +8986,7 @@
             <li>نام، شماره موبایل، آدرس و تصویر رسید <strong>فقط برای پردازش و ارسال همان سفارش</strong> استفاده می‌شوند و به هیچ شخص یا شرکت ثالثی فروخته یا واگذار نمی‌شوند.</li>
             <li><strong>محل ذخیره‌سازی:</strong> مشخصات سفارش و تصویر رسید برای پردازش روی سرویس‌های ابری گوگل (Google Apps Script و Google Drive) نگهداری می‌شوند؛ یعنی داده‌ها از زیرساخت گوگل عبور می‌کنند و تابع سیاست حریم خصوصی گوگل نیز هستند.</li>
             <li><strong>مدت نگهداری رسید:</strong> تصویر رسید (که ممکن است شماره کارت شما را نشان دهد) حداکثر تا ۳۰ روز پس از تأیید نهایی سفارش نگهداری و سپس حذف می‌شود. برای حذف زودتر، با پشتیبانی هماهنگ کنید.</li>
-            <li>در حافظه مرورگر شما، شماره موبایل به‌صورت ماسک‌شده (****) ذخیره می‌شود؛ آدرس کامل در مرورگر ذخیره نمی‌شود.</li>
+            <li>در حافظه مرورگر شما فقط کد پیگیری، شماره موبایل به‌صورت ماسک‌شده (****) و ۴ رقم آخر موبایل (برای جستجوی سوابق پیگیری) ذخیره می‌شوند؛ نام، شماره موبایل کامل و آدرس هرگز در مرورگر ذخیره نمی‌شوند.</li>
             <li>سبد خرید و سوابق پیگیری فقط روی دستگاه خود شما (localStorage) می‌مانند و با پاک‌کردن حافظه مرورگر از بین می‌روند.</li>
           </ul>
         </div>
@@ -9332,7 +9059,7 @@
        ========================================================================= */
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzRQbg6vHLDWnWKLFYivvNolPGn6b1Wd0rYLWk3yRzsXUlx9u4nMFwiRX-R3szhHCVx/exec';
     // شناسه مبدأ کلاینت (صرفاً جهت تشخیص نسخه وب‌سایت؛ کل اعتبارسنجی، محاسبه قیمت و محدودیت نرخ درخواست باید سمت سرور انجام شود)
-    const APP_CLIENT_SOURCE = 'reyhan-web-v47';
+    const APP_CLIENT_SOURCE = 'reyhan-web-v49';
     // وقتی عکس واقعی بطری‌ها را با نام <id>.webp در هاست گذاشتید، این را true کنید
     const USE_LOCAL_PRODUCT_IMAGES = false;
     const CART_KEY = 'reyhan-kashan-cart-v5';
@@ -9372,7 +9099,7 @@
       resolvedPack: PACK_LOCAL_FALLBACK,
       logoImgHtml(alt = 'لوگوی اختصاصی ریحان کاشان') {
         // Local host first (fast in Iran); Google Drive only as fallback if  not uploaded yet
-        return `<img src="${LOGO_LOCAL_FALLBACK}" alt="${Utils.esc(alt)}" referrerpolicy="no-referrer" loading="eager" decoding="async" onerror="if(!this.dataset.s){this.dataset.s='1';this.src='${DRIVE_LOGO_PRIMARY}';Media.resolvedLogo=DRIVE_LOGO_PRIMARY;}else if(this.dataset.s==='1'){this.dataset.s='2';this.src='${DRIVE_LOGO_THUMB}';Media.resolvedLogo=DRIVE_LOGO_THUMB;}else{this.parentElement.innerHTML=SVG.SEAL;}" />`;
+        return `<img src="${LOGO_LOCAL_FALLBACK}" alt="${Utils.esc(alt)}" referrerpolicy="no-referrer" loading="eager" fetchpriority="high" decoding="async" onerror="if(!this.dataset.s){this.dataset.s='1';this.src='${DRIVE_LOGO_PRIMARY}';Media.resolvedLogo=DRIVE_LOGO_PRIMARY;}else if(this.dataset.s==='1'){this.dataset.s='2';this.src='${DRIVE_LOGO_THUMB}';Media.resolvedLogo=DRIVE_LOGO_THUMB;}else{this.parentElement.innerHTML=SVG.SEAL;}" />`;
       },
       bindPackImg(imgEl) {
         if (!imgEl) return;
@@ -11822,6 +11549,7 @@
         ]);
         this.bindWheel();
         MotionFX.updateScrollChrome();
+        if (typeof syncActiveAnimations === 'function') syncActiveAnimations();
       },
       openFullPassport() {
         const box = document.getElementById('add-inline-passport');
@@ -11957,9 +11685,9 @@
         if (typeof TarrowRamp !== 'undefined' && TarrowRamp.initialized) {
           TarrowRamp.panelFocus = false;
           TarrowRamp.focusedSlot = -1;
-          TarrowRamp.resetAutoplay();
         }
         MotionFX.updateScrollChrome();
+        if (typeof syncActiveAnimations === 'function') syncActiveAnimations();
       }
     };
 
@@ -13712,6 +13440,8 @@
       idx: 0,
       wiping: false,
       autoTimer: null,
+      rafId: null,
+      inView: true,
       kbStart: performance.now(),
       px: 0, py: 0,
       slides: [
@@ -13788,19 +13518,64 @@
           }, { passive: true });
         }
 
+        const heroEl = document.getElementById('hero');
+        if (window.IntersectionObserver && heroEl) {
+          const io = new IntersectionObserver((entries) => {
+            this.inView = !!entries[0]?.isIntersecting;
+            this.syncLoop();
+          }, { rootMargin: '100px 0px' });
+          io.observe(heroEl);
+        }
+
         setTimeout(() => {
-          document.getElementById('hero')?.classList.add('intro-done');
+          heroEl?.classList.add('intro-done');
         }, 120);
 
-        this.kenBurnsLoop();
-        this.resetAuto();
+        this.syncLoop();
+      },
+      canRun() {
+        if (!this.inView || document.hidden || DetailView.isOpen()) return false;
+        return !!document.getElementById('page-encyclopedia')?.classList.contains('active');
+      },
+      startLoop() {
+        if (this.rafId || MotionFX.reduced() || !this.canRun()) return;
+        const tick = (now) => {
+          this.rafId = null;
+          if (!this.canRun() || MotionFX.reduced()) return;
+          if (!this.wiping) {
+            const elapsed = Math.min(10, (now - this.kbStart) / 1000);
+            const scale = 1.04 + elapsed * 0.0035;
+            const tx = (this.px * 0.55).toFixed(3);
+            const ty = (this.py * 0.45).toFixed(3);
+            const photo = document.getElementById('hero-photo-' + this.idx);
+            if (photo) photo.style.transform = `translate3d(${tx}%, ${ty}%, 0) scale(${scale.toFixed(4)})`;
+          }
+          this.rafId = requestAnimationFrame(tick);
+        };
+        this.rafId = requestAnimationFrame(tick);
+      },
+      stopLoop() {
+        if (this.rafId) {
+          cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+        }
+        clearInterval(this.autoTimer);
+        this.autoTimer = null;
+      },
+      syncLoop() {
+        if (this.canRun()) {
+          this.startLoop();
+          this.resetAuto();
+        } else {
+          this.stopLoop();
+        }
       },
       resetAuto() {
         clearInterval(this.autoTimer);
+        this.autoTimer = null;
+        if (!this.canRun()) return;
         this.autoTimer = setInterval(() => {
-          if (!document.hidden && document.getElementById('page-encyclopedia')?.classList.contains('active') && !DetailView.isOpen()) {
-            this.goTo((this.idx + 1) % this.slides.length);
-          }
+          if (this.canRun()) this.goTo((this.idx + 1) % this.slides.length);
         }, 5500);
       },
       layoutRail(activeSlideIdx) {
@@ -13939,20 +13714,7 @@
         };
         requestAnimationFrame(step);
       },
-      kenBurnsLoop() {
-        const tick = (now) => {
-          if (!this.wiping && !MotionFX.reduced() && document.getElementById('page-encyclopedia')?.classList.contains('active') && !DetailView.isOpen()) {
-            const elapsed = Math.min(10, (now - this.kbStart) / 1000);
-            const scale = 1.04 + elapsed * 0.0035;
-            const tx = (this.px * 0.55).toFixed(3);
-            const ty = (this.py * 0.45).toFixed(3);
-            const photo = document.getElementById('hero-photo-' + this.idx);
-            if (photo) photo.style.transform = `translate3d(${tx}%, ${ty}%, 0) scale(${scale.toFixed(4)})`;
-          }
-          requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      }
+      kenBurnsLoop() { this.syncLoop(); }
     };
 
     /* =========================================================================
@@ -14471,7 +14233,7 @@
         }
       },
       renderTimeline(stageIdx = 1) {
-        const steps = ['ثبت رسید', 'تطبیق واریز', 'بسته‌بندی', 'ارسال / تحویل', 'تکمیل و ضمانت'];
+        const steps = ['دریافت سفارش', 'بررسی رسید', 'آماده‌سازی', 'ارسال / تحویل', 'تکمیل سفارش'];
         return `<div class="order-tl" aria-label="مراحل پیگیری سفارش">
           ${steps.map((lbl, i) => {
             const cls = i < stageIdx ? 'done' : (i === stageIdx ? 'active' : '');
@@ -14491,7 +14253,7 @@
       renderCard(o, isLiveServer = false) {
         const badgeText = isLiveServer
           ? `🟢 وضعیت آنلاین سرور: ${Utils.esc(o.serverStatus)}`
-          : (o.onlineConfirmed ? '✅ ثبت‌شده در سامانه (در انتظار تطبیق واریز)' : '⚠️ ثبت محلی (نیازمند ارسال رسید در بله)');
+          : (o.onlineConfirmed ? '✅ دریافت‌شده (در انتظار بررسی رسید)' : '⚠️ ارسال ناموفق (نیازمند ارسال رسید در بله)');
         return `
           <div class="card stack-sm" style="padding:14px;">
             <div class="flex-between">
@@ -14567,22 +14329,17 @@
       },
       saveDraft() {
         try {
+          // Privacy-first: store only non-sensitive delivery preference (never name or full address)
           const del = document.querySelector('input[name="deliveryType"]:checked')?.value || 'pickup';
-          sessionStorage.setItem('reyhan-draft-v8', JSON.stringify({
-            name: document.getElementById('cust-name')?.value || '',
-            address: document.getElementById('cust-address')?.value || '',
-            deliveryType: del,
-            notes: document.getElementById('cust-notes')?.value || ''
-          }));
+          sessionStorage.setItem('reyhan-draft-v9', JSON.stringify({ deliveryType: del }));
         } catch (e) {}
       },
       loadDraft() {
         try {
-          const d = JSON.parse(sessionStorage.getItem('reyhan-draft-v8') || 'null');
+          // Scrub any legacy draft key that previously held personal fields
+          sessionStorage.removeItem('reyhan-draft-v8');
+          const d = JSON.parse(sessionStorage.getItem('reyhan-draft-v9') || 'null');
           if (!d) return;
-          if (d.name && document.getElementById('cust-name')) document.getElementById('cust-name').value = d.name;
-          if (d.address && document.getElementById('cust-address')) document.getElementById('cust-address').value = d.address;
-          if (d.notes && document.getElementById('cust-notes')) document.getElementById('cust-notes').value = d.notes;
           if (d.deliveryType) {
             const rad = document.querySelector(`input[name="deliveryType"][value="${d.deliveryType}"]`);
             if (rad) { rad.checked = true; this.onDeliveryChange(false); }
@@ -14806,7 +14563,7 @@
 
         this.lastInvoiceText = [
           `🌿 سفارش ریحان کاشان`,
-          onlineConfirmed ? `🔖 کد پیگیری قطعی: ${displayRef}` : `⚠️ کد مرجع موقت (ارسال دستی): ${displayRef}`,
+          onlineConfirmed ? `🔖 کد پیگیری سفارش: ${displayRef}` : `⚠️ کد مرجع موقت (ارسال دستی): ${displayRef}`,
           `👤 نام: ${name}`,
           `📞 تماس: ${phone}`,
           `🚚 تحویل: ${deliveryLabel}`,
@@ -14823,7 +14580,7 @@
 
         if (onlineConfirmed) {
           this.idempotencyKey = '';
-          try { sessionStorage.removeItem('reyhan-draft-v8'); } catch (e) {}
+          try { sessionStorage.removeItem('reyhan-draft-v8'); sessionStorage.removeItem('reyhan-draft-v9'); } catch (e) {}
           Cart.clear(true);
           this.clearReceipt();
           document.getElementById('checkout-form').reset();
@@ -15025,6 +14782,7 @@
       activeId: null,
       lastFocused: null,
       open(id) {
+        if (id === 'credits-modal' && typeof AppUI.ensureCreditsRendered === 'function') AppUI.ensureCreditsRendered();
         const el = document.getElementById(id);
         this.lastFocused = document.activeElement;
         el.classList.add('open');
@@ -15096,7 +14854,7 @@
         document.getElementById('inv-head').innerHTML = `
           <div class="flex-between">
             <h2 id="inv-title" style="font-size:17px; font-weight:900; color:${onlineConfirmed ? 'var(--green-800)' : 'var(--saffron-700)'};">
-              ${onlineConfirmed ? '✅ سفارش شما با موفقیت در سرور ثبت شد' : '❌ خطای اتصال — سفارش هنوز به سرور نرسیده'}
+              ${onlineConfirmed ? '✅ سفارش شما دریافت شد (در انتظار بررسی رسید)' : '❌ خطای اتصال — سفارش هنوز به سرور نرسیده'}
             </h2>
             <button type="button" class="btn btn-soft btn-sm" aria-label="بستن" onclick="Modal.close('invoice-modal')">✕</button>
           </div>
@@ -15104,12 +14862,12 @@
         document.getElementById('invoice-print-area').innerHTML = `
           <div class="card ${onlineConfirmed ? 'card-mint' : 'card-saffron'}" style="font-size:13.5px; font-weight:700;">
             ${onlineConfirmed
-              ? 'سفارش و فایل رسید شما با موفقیت در سامانه ثبت شد، کد پیگیری در حافظه مرورگر ذخیره گردید و سبد خرید خالی شد.'
+              ? 'سفارش و فایل رسید شما دریافت و ثبت شد و کد پیگیری در مرورگر ذخیره گردید. توجه: دریافت سفارش به معنای تأیید نهایی پرداخت نیست؛ پس از بررسی و تطبیق رسید توسط پشتیبانی، سفارش وارد مرحله آماده‌سازی می‌شود.'
               : 'سفارش شما هنوز به سرور نرسیده است. تصویر رسید پرداخت را نگه دارید و دکمه «تلاش مجدد» را بزنید؛ یا متن فاکتور را کپی کرده و همراه رسید در بله بفرستید (سبد و اطلاعات فرم شما حفظ شده‌اند).'}
           </div>
           ${OrderTracker.renderTimeline(onlineConfirmed ? 1 : 0)}
           <div class="flex-between card" style="padding:12px;">
-            <span>${onlineConfirmed ? 'کد پیگیری قطعی شما:' : 'کد مرجع موقت (ثبت‌نشده در سرور):'}</span>
+            <span>${onlineConfirmed ? 'کد پیگیری سفارش شما:' : 'کد مرجع موقت (ثبت‌نشده در سرور):'}</span>
             <strong dir="ltr" style="font-family:monospace; font-size:17px; color:var(--rose-700);">${Utils.esc(finalTracking)}</strong>
           </div>
           <div class="card" style="padding:12px; font-size:13px;">
@@ -15160,10 +14918,9 @@
           MotionFX.observeAll();
           MotionFX.updateScrollChrome();
           if (target === 'home') {
-            if (typeof TarrowRamp !== 'undefined' && TarrowRamp.initialized) {
-              TarrowRamp.layout();
-              TarrowRamp.resetAutoplay();
-            }
+            if (typeof TarrowRamp !== 'undefined' && TarrowRamp.initialized) TarrowRamp.layout();
+          }
+          if (target === 'cart') {
             if (typeof GolabStory !== 'undefined' && GolabStory.initialized) {
               GolabStory.resize();
               GolabStory.renderFrame(performance.now());
@@ -15182,9 +14939,11 @@
             if (typeof EncycUI.ensureRendered === 'function') EncycUI.ensureRendered();
             if (typeof HeroEngine !== 'undefined') HeroEngine.layoutRail(HeroEngine.idx);
             if (EncycUI.subTab === 'brochures') EncycUI.renderBrochures();
-            MotionFX.stagger(document.getElementById('encyc-' + EncycUI.subTab));
           }
-
+          if (target === 'support') {
+            if (typeof AppUI.ensureFAQRendered === 'function') AppUI.ensureFAQRendered();
+          }
+          if (typeof syncActiveAnimations === 'function') syncActiveAnimations();
         }, 55);
       },
       syncFromHash() {
@@ -15582,8 +15341,10 @@
       panelTouchUntil: 0,
       sbDragging: false,
 
-      // Autoplay
+      // Autoplay & rAF lifecycle
       autoTimer: null,
+      rafId: null,
+      inView: true,
       lastFrame: 0,
       initialized: false,
 
@@ -15658,7 +15419,7 @@
           wrap.innerHTML = `
             <div class="trw-shadow"></div>
             <div class="trw-poster">
-              <img src="${urls.primary}" alt="${Utils.esc(lk.name)}" referrerpolicy="no-referrer" loading="${idx <= 3 ? 'eager' : 'lazy'}" decoding="async"
+              <img src="${urls.primary}" alt="${Utils.esc(lk.name)}" referrerpolicy="no-referrer" loading="${idx <= 2 ? 'eager' : 'lazy'}" ${idx === 0 ? 'fetchpriority="high"' : ''} decoding="async"
                    onerror="if(!this.dataset.s){this.dataset.s='1';this.src='${urls.thumb}';}else if(this.dataset.s==='1'){this.dataset.s='2';this.src='${urls.fallback}';}" />
               <div class="trw-poster-tag">${lk.icon} ${Utils.esc(lk.name)} • دانشنامه و سفارش</div>
             </div>
@@ -15716,10 +15477,8 @@
         // Opening text entrance animation (TARROW Section 13)
         this.runOpeningAnimation();
 
-        // Start single rAF loop & 2s autoplay
-        this.lastFrame = performance.now();
-        requestAnimationFrame((now) => this.tick(now));
-        this.resetAutoplay();
+        // Start single rAF loop & autoplay only when active and visible
+        this.syncLoop();
       },
 
       runOpeningAnimation() {
@@ -16390,7 +16149,7 @@
         this.sbEl.addEventListener('pointerup', stopSb);
         this.sbEl.addEventListener('pointercancel', stopSb);
 
-        document.addEventListener('visibilitychange', () => this.resetAutoplay());
+        document.addEventListener('visibilitychange', () => this.syncLoop());
       },
 
       bindObservers() {
@@ -16401,7 +16160,45 @@
           roP.observe(this.cardsEl);
           roP.observe(this.scrollEl);
         }
+        if (window.IntersectionObserver && this.appEl) {
+          const io = new IntersectionObserver((entries) => {
+            this.inView = !!entries[0]?.isIntersecting;
+            this.syncLoop();
+          }, { rootMargin: '120px 0px' });
+          io.observe(this.appEl);
+        }
         window.addEventListener('resize', () => this.layout(), { passive: true });
+      },
+
+      canRun() {
+        if (!this.initialized || !this.inView || document.hidden) return false;
+        if (!document.getElementById('page-home')?.classList.contains('active')) return false;
+        if (DetailView.isOpen()) return false;
+        return true;
+      },
+
+      startLoop() {
+        if (this.rafId || !this.canRun()) return;
+        this.lastFrame = performance.now();
+        this.rafId = requestAnimationFrame((n) => this.tick(n));
+      },
+
+      stopLoop() {
+        if (this.rafId) {
+          cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+        }
+        clearTimeout(this.autoTimer);
+        this.autoTimer = null;
+      },
+
+      syncLoop() {
+        if (this.canRun()) {
+          this.startLoop();
+          this.resetAutoplay();
+        } else {
+          this.stopLoop();
+        }
       },
 
       shouldPauseAutoplay(now) {
@@ -16419,7 +16216,8 @@
 
       resetAutoplay() {
         clearTimeout(this.autoTimer);
-        if (MotionFX.reduced()) return;
+        this.autoTimer = null;
+        if (MotionFX.reduced() || !this.canRun()) return;
         this.autoTimer = setTimeout(() => {
           const now = performance.now();
           if (this.shouldPauseAutoplay(now)) {
@@ -16432,11 +16230,12 @@
 
       /* ---------- SINGLE rAF LOOP (MOTION A + MOTION B + PILL + SMOOTH PANEL) ---------- */
       tick(now) {
+        this.rafId = null;
+        if (!this.canRun()) return;
         const rawDt = Math.max(0.001, (now - this.lastFrame) / 1000);
         this.lastFrame = now;
 
-        const homeActive = document.getElementById('page-home')?.classList.contains('active');
-        if (homeActive) {
+        if (true) {
           // 1. Motion A: Timed advance (calmer, slower silky glide)
           if (this.timed) {
             const el = now - this.timed.startTime;
@@ -16556,7 +16355,7 @@
           }
         }
 
-        requestAnimationFrame((n) => this.tick(n));
+        this.rafId = requestAnimationFrame((n) => this.tick(n));
       },
 
       tickPill(now, dt) {
@@ -16635,7 +16434,8 @@
       dpr: 1,
       LOOP_SEC: 5.5,
       filmSec: 0,
-      inView: true,
+      inView: false,
+      rafId: null,
       initialized: false,
       lastTime: 0,
       curWordIdx: -1,
@@ -16706,14 +16506,42 @@
 
         if (window.IntersectionObserver) {
           const io = new IntersectionObserver((entries) => {
-            this.inView = entries[0].isIntersecting;
+            this.inView = !!entries[0]?.isIntersecting;
+            this.syncLoop();
           }, { rootMargin: '120px 0px' });
           io.observe(this.wrapEl);
+        } else {
+          this.inView = true;
         }
 
         this.updateWord(0);
+        this.renderFrame(performance.now());
+        this.syncLoop();
+      },
+
+      canRun() {
+        if (!this.initialized || !this.inView || document.hidden) return false;
+        if (!document.getElementById('page-cart')?.classList.contains('active')) return false;
+        if (DetailView.isOpen() || MotionFX.reduced() || NetSpeed.isSlow()) return false;
+        return true;
+      },
+
+      startLoop() {
+        if (this.rafId || !this.canRun()) return;
         this.lastTime = performance.now();
-        requestAnimationFrame((t) => this.tick(t));
+        this.rafId = requestAnimationFrame((t) => this.tick(t));
+      },
+
+      stopLoop() {
+        if (this.rafId) {
+          cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+        }
+      },
+
+      syncLoop() {
+        if (this.canRun()) this.startLoop();
+        else this.stopLoop();
       },
 
       onScroll() {},
@@ -17460,18 +17288,13 @@
       },
 
       tick(now) {
+        this.rafId = null;
+        if (!this.canRun()) return;
         const dt = Math.min(64, Math.max(1, now - this.lastTime));
         this.lastTime = now;
-
-        const homeActive = document.getElementById('page-home')?.classList.contains('active');
-        if (homeActive && this.inView && !DetailView.isOpen() && !document.hidden && !MotionFX.reduced() && !NetSpeed.isSlow()) {
-          if (!MotionFX.reduced()) {
-            this.filmSec = (this.filmSec + dt / 1000) % this.LOOP_SEC;
-          }
-          this.renderFrame(now);
-        }
-
-        requestAnimationFrame((n) => this.tick(n));
+        this.filmSec = (this.filmSec + dt / 1000) % this.LOOP_SEC;
+        this.renderFrame(now);
+        this.rafId = requestAnimationFrame((n) => this.tick(n));
       }
     };
 
@@ -17489,8 +17312,10 @@
       AppUI.renderHomeGuide();
       AppUI.renderHomeBestsellers();
       AppUI.renderHomePacksAndCats();
-      AppUI.renderFAQ();
-      AppUI.renderCredits();
+      AppUI._faqRendered = false;
+      AppUI._creditsRendered = false;
+      AppUI.ensureFAQRendered = function() { if (!this._faqRendered) { this._faqRendered = true; this.renderFAQ(); } };
+      AppUI.ensureCreditsRendered = function() { if (!this._creditsRendered) { this._creditsRendered = true; this.renderCredits(); } };
       StoreUI._rendered = false;
       EncycUI._rendered = false;
       MizajApp._rendered = false;
@@ -17520,6 +17345,13 @@
       TarrowRamp.syncCartUI(Cart.totals());
       HeroEngine.init();
       document.getElementById('reyhan-runway')?.syncFromCart?.();
+      window.syncActiveAnimations = () => {
+        if (typeof TarrowRamp !== 'undefined' && TarrowRamp.initialized) TarrowRamp.syncLoop();
+        if (typeof GolabStory !== 'undefined' && GolabStory.initialized) GolabStory.syncLoop();
+        if (typeof HeroEngine !== 'undefined' && typeof HeroEngine.syncLoop === 'function') HeroEngine.syncLoop();
+      };
+      document.addEventListener('visibilitychange', () => window.syncActiveAnimations());
+      window.syncActiveAnimations();
 
       window.addEventListener('hashchange', () => {
         if (DetailView.isOpen()) { DetailView.close(true, false); return; }
