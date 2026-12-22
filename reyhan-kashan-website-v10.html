@@ -7711,12 +7711,6 @@
       opacity: 1 !important;
     }
 
-    /* Compact Cart Top Film */
-    #page-cart .gs-cinema {
-      height: clamp(190px, 30svh, 290px);
-      border-radius: 22px;
-    }
-
     /* Mobile: Turn tall multi-row Home grids into sleek 1-row horizontal carousels (cuts height by ~60%) */
     @media (max-width: 720px) {
       .home-facts-strip {
@@ -7819,10 +7813,6 @@
       #page-home .home-order-card .product-summary {
         font-size: 11.5px;
         line-height: 1.55;
-      }
-      #page-cart .gs-cinema {
-        height: 195px;
-        border-radius: 18px;
       }
     }
 
@@ -16499,7 +16489,7 @@
 
         this.resize();
         if (window.ResizeObserver) {
-          const ro = new ResizeObserver(() => this.resize());
+          const ro = new ResizeObserver(() => { this.resize(); this.syncLoop(); });
           ro.observe(this.wrapEl);
         }
         window.addEventListener('resize', () => this.resize(), { passive: true });
@@ -16522,13 +16512,15 @@
       canRun() {
         if (!this.initialized || !this.inView || document.hidden) return false;
         if (!document.getElementById('page-cart')?.classList.contains('active')) return false;
-        if (DetailView.isOpen() || MotionFX.reduced() || NetSpeed.isSlow()) return false;
+        if (DetailView.isOpen()) return false;
         return true;
       },
 
       startLoop() {
         if (this.rafId || !this.canRun()) return;
+        this.resize();
         this.lastTime = performance.now();
+        if (!this.W || !this.H) return;
         this.rafId = requestAnimationFrame((t) => this.tick(t));
       },
 
