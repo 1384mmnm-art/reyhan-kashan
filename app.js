@@ -1736,7 +1736,9 @@
         if (this.cache.has(p.id)) return Promise.resolve(this.cache.get(p.id));
         if (this.pending.has(p.id)) return this.pending.get(p.id);
 
+        const localUrl = `labels/${p.id}.webp`;
         const urls = [
+          localUrl,
           `https://lh3.googleusercontent.com/d/${did}=w560`,
           `https://lh3.googleusercontent.com/d/${did}=s900`
         ];
@@ -1750,8 +1752,8 @@
               return res;
             } catch (e) { /* try next */ }
           }
-          // Non-CORS fallback if blocked by local network/proxy
-          const fb = { src: `https://lh3.googleusercontent.com/d/${did}=w560`, theme: null, isLabel: true, cutoutDone: false };
+          // Fallback to local WebP directly if canvas processing fails
+          const fb = { src: localUrl, theme: null, isLabel: true, cutoutDone: false };
           this.cache.set(p.id, fb);
           return fb;
         })().finally(() => this.pending.delete(p.id));
@@ -1790,7 +1792,7 @@
         const cached = LabelProcessor.cache.get(p.id);
         if (cached && cached.src) return cached.src;
         const did = TRW_DRIVE_LABELS[p.id];
-        if (did) return `https://lh3.googleusercontent.com/d/${did}=w560`;
+        if (did) return `labels/${p.id}.webp`;
         return wikiLocal(p.wikiImg || Media.packSrc());
       },
       bind(imgEl, p, cardEl = null) {
@@ -6494,8 +6496,8 @@
         const fallback = wikiLocal(p.wikiImg || '');
         if (did) {
           return {
-            primary: `https://lh3.googleusercontent.com/d/${did}=w480`,
-            thumb: `https://drive.google.com/thumbnail?id=${did}&sz=w480`,
+            primary: `labels/${prodId}.webp`,
+            thumb: `https://lh3.googleusercontent.com/d/${did}=w480`,
             fallback: fallback || SVG.bottleDataUri(p.name, p.vol)
           };
         }
