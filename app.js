@@ -167,6 +167,7 @@
       herbalTea: 'herbalTea.webp',
       liverTonic: 'chicory.webp',
       sugarTonic: 'nettle.webp',
+      saffron: 'saffron.webp',
     };
     const WIKI_LOCAL_BY_URL = Object.fromEntries(Object.keys(WIKI_LOCAL).map(k => [WIKI[k], WIKI_LOCAL[k]]));
     const wikiLocal = (url) => WIKI_LOCAL_BY_URL[url] || url;
